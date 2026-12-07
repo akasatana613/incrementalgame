@@ -515,7 +515,7 @@ function reset(){
 }
 let usedcode=[0,0]
 function codeuse() {
-  let code = document.getElementById("giftCodeInput").value;
+  let code = prompt(コードを利用する);
   if (code === "incrementalstart") {
    if(usedcode[0]===0){
          usedcode[0]=1
