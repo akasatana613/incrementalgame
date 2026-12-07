@@ -383,7 +383,7 @@ function reload(){
  }
  else{
    nclickexp =clickexp*0.5
-	  nclickpow = (clickpow*10**(clickexp-Math.floor(clickexp))*clickpower*infinityclickpower)**0.7
+	  nclickpow = (clickpow*10**(clickexp-Math.floor(clickexp))*clickpower*infinityclickpower)**0.5
   	nclickexp =Math.floor(nclickexp)
   	if(nclickpow >= 10){
   		nclickexp += Math.floor(Math.log10(nclickpow))
