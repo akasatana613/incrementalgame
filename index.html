@@ -47,6 +47,8 @@
 <button class="sinple" onclick="saveGame()">セーブ</button>
 <button class="sinple" onclick="loadGame()">ロード</button>
 
+<h1>Time Dust(TD):<span id="tf"></h1>
+
 <style>
 body{
 	touch-action: manipulation;
@@ -90,6 +92,7 @@ button{
  }
 </style>
 <script>
+var tf = 1200
 var infn = 0
 var infnexp = 0
 var ipmult = 1
@@ -144,7 +147,7 @@ setInterval(saveGame,20000);
    disp(((infnexp+Math.log10(infn+1)**1.2)/100).toFixed(5) ,"infnplus")
     disp(infinityclickpower ,"infclickmult")
     disp(ipmult.toFixed(5)+"e"+ipmultexp,"ipmult")
- 
+ disp(Math.floor(tf/3600)+":"+Math.floor((tf/60)%60)+":"+tf%60,"tf")
  }, 1000/8)
  function debug(){
  	outoexp = 100
@@ -316,7 +319,8 @@ function saveGame(){
     coin,coinexp,
     clickpow,clickpower,
     infinityclickpower,clickexp,
-    treelv,inftreelv
+    treelv,inftreelv,
+    tf,time:Date.now()
   };
 
   localStorage.setItem("incrementalSave",JSON.stringify(data));
@@ -344,6 +348,8 @@ function loadGame(){
   clickexp = data.clickexp;
   treelv = data.treelv;
   inftreelv = data.inftreelv;
+  tf = data.tf
+  tf += Math.floor((Date.now()-data.time)/1500);
 
   reload();
 }
