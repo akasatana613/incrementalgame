@@ -514,7 +514,7 @@ function reset(){
   reload();
 }
 let usedcode=[0,0]
-function redeemCode() {
+function codeuse() {
   let code = document.getElementById("giftCodeInput").value;
   if (code === "incrementalstart") {
    if(usedcode[0]===0){
@@ -532,7 +532,7 @@ function redeemCode() {
         alert("なぜそのコードを知っているんだい？タイムダストを30分獲得");
       } 
       else{
-        alert("なぜ隠しコードを2回使おうとしたのか？")
+        alert("なぜ隠しコードを2回使おうとした？")
       }
   } else {
     alert("無効なコードです。");
@@ -542,6 +542,8 @@ function redeemCode() {
 loadGame();
 reload();
 </script>
+</br>
+<button onclick="codeuse()" class="d-btn">コードを利用</button>
 </br>
 <button onclick="reset()" class="d-btn">初期化ボタン</button>
    </body>  
