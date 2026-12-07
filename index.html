@@ -513,7 +513,7 @@ function reset(){
   saveGame();
   reload();
 }
-let usedcode=[0,0]
+let usedcode=[0,0,0]
  function codeuse() {
   let code = prompt("コードを利用する");
   if (code === "incrementalstart") {
@@ -534,6 +534,16 @@ let usedcode=[0,0]
       else{
         alert("なぜ隠しコードを2回使おうとした？")
       }
+    } else if (code === "youlose") {
+      if(usedcode[2]===0){
+        usedcode[2]=1
+        tf += 1800;
+        alert("これで予測変換にyouloseが出るようになりました！30:00のタイムダストを獲得");
+      } 
+      else{
+        alert("2回やる意味はないやろ");
+      }
+
   } else if (code !== null) { 
     alert("無効なコードです。");
   } 
