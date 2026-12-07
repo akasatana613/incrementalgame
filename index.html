@@ -43,10 +43,26 @@
 </br> 
 <button onclick="ipbuy(4,3,0)" class="infupgbtn">インフィニティツリー5 IP獲得+x3 コスト4IP <span id="i4">未購入</span></button>
 </br>
+<button onclick="cbuy(5)" class="infupgbtn">インフィニティツリー6 Challengeを解放 コスト6IP <span id="i5">未購入</span></button>
+</br>
+<button onclick="ipbuy(6,6,0)" class="infupgbtn">インフィニティツリー7 IP獲得+x6 コスト10IP <span id="i6">未購入</span></button>
+</br>
+<h1>Challenge1</h1>
+<h1>クリックが^0.7される。</h1>
+<h1>さらに、自動獲得は^0.3される。</h1>
+<h1>目標 Infinityする</h1>
+<h1>報酬 クリック倍率がIPによって加算される</h1>
+<h1>効果 x<span id="c1m"></span></h1>
+<button class="sinple" onclick="chstart(1)">Challenge1をスタートする</button>
+</br>
+<button class="sinple" onclick="chstart(0)">Challengeを終える</button>
+</br>
+
+
 <button class="sinple" onclick="saveGame()">セーブ</button>
 <button class="sinple" onclick="loadGame()">ロード</button>
 
-<h1>Time Dust(TD):<span id="tf"></h1>
+<h1>Time Dust(TD):<span id="tf"></span></h1>
 <button class="sinple" onclick="changespeed(1)">x1</button>
 <button class="sinple" onclick="changespeed(2)">x2</button>
 <button class="sinple" onclick="changespeed(3)">x3</button>
@@ -115,18 +131,38 @@ var clickpower = 1
 var infinityclickpower =  1
 var nclickpow = 0
 var nclickexp = 0
-var clickexp = 0
+var clickexp = 0 
+var chtime = 0
 let treect=[3,1,5,2,3,2,7,2,1.79]
 let treectpow=[4,10,20,40,70,110,160,220,308]
 let treelv=[0,0,0,0,0,0,0,0,0]
 let inftreect=[1,2,3,4,4,6,1,2,3]
 let inftreectpow=[0,0,0,0,0,0,1,2,3]
 let inftreelv=[0,0,0,0,0,0,0,0,0]
+let challenge=[0,0,0,0,0,0,0,0,0]
+function chstart(n){
+ if(inftreelv[5]===1){
+   chtime = n
+    coin=1
+  			coinexp = 0
+  			outo = 1.2+((infnexp+Math.log10(infn+1)**1.2)/100)
+     outoexp = 0
+     clickpow = 1.4
+     clickpower = 1+((infnexp+Math.log10(infn+1)**1.2)/100)
+     nclickpow = 0
+     nclickexp = 0
+     clickexp = 0
+     treelv=[0,0,0,0,0,0,0,0,1]
+     for(let i = 0; i<8;i++){
+     	    disp("未購入","t"+i)
+     }
+ }
+}
 function changespeed(n){
   speed = n
 }
 function changespeed2(){
- speed = Math.floor(Math.min(Math.max(prompt("速度倍率を入力してください(小数は切り捨てされます)"),1),300))
+ speed = Math.floor(Math.min(Math.max(prompt("速度倍率を入力してください。(小数は切り捨てされます。)"),1),300))
 }
 setInterval(()=>{
  saveGame();
@@ -157,6 +193,10 @@ setInterval(()=>{
      nclickpow = 0
      nclickexp = 0
      clickexp = 0
+     if(chtime!==0){
+       challenge[chtime-1]=1
+       chtime = 0
+     }
      if(infn<=10){
      	alert("インフィニティ！")
      }
@@ -166,7 +206,12 @@ setInterval(()=>{
      }
   		}
   	}
-  	times(outo**speed,outoexp*speed,"coin","coinexp")
+ if(chtime!==1){
+     times(outo**speed,outoexp*speed,"coin","coinexp")
+  }
+  else{
+    times(outo**speed**0.3,outoexp*speed*0.3,"coin","coinexp")
+  }
    disp(infn.toFixed(5)+"e"+infnexp,"infn")
    disp(ip.toFixed(5)+"e"+ipexp,"ip")
    disp(((infnexp+Math.log10(infn+1)**1.2)/100).toFixed(5) ,"infnplus")
@@ -174,6 +219,7 @@ setInterval(()=>{
     disp(ipmult.toFixed(5)+"e"+ipmultexp,"ipmult")
  disp(Math.floor(tf/3600)+":"+Math.floor((tf/60)%60)+":"+tf%60,"tf")
  }, 1000/8)
+
 function tbuy(n,t){
   if (coinexp > treectpow[n] || (coinexp === treectpow[n] && coin >= treect[n])){
     if(treelv[n] === 0){
@@ -202,6 +248,17 @@ function ipbuy(n,t,texp){
      minus(inftreect[n],inftreectpow[n],"ip","ipexp")
      inftreelv[n]+=1
      ipmult += 1/10**(ipmultexp-texp-Math.log10(t));
+      disp("購入済み","i"+n)
+      reload();
+    }
+  } 
+}
+function cbuy(n){
+  if (ipexp > inftreectpow[n] || (ipexp === inftreectpow[n] && ip >= inftreect[n])){
+    if(inftreelv[n] === 0){
+     minus(inftreect[n],inftreectpow[n],"ip","ipexp")
+     inftreelv[n]+=1
+
       disp("購入済み","i"+n)
       reload();
     }
@@ -258,6 +315,20 @@ function minus(minusdiv,minusexp,id,idexp){
   }
 }
 function reload(){
+  for(let i = 0; i<9;i++){
+       if(treelv[i]===0){
+           disp("未購入","t"+i)
+       }
+       else{
+           disp("購入済み","t"+i)
+       }
+       if(inftreelv[i]===0){
+           disp("未購入","i"+i)
+       }
+       else{
+           disp("購入済み","i"+i)
+       }
+   }
 	 while(clickpow>= 10){
   	clickexp += 1;
  	 clickpow /= 10;
@@ -294,18 +365,35 @@ function reload(){
   coin *= 10 ** (coinexp-Math.floor(coinexp));
  	coinexp = Math.floor(coinexp);
  	}
+ if(chtime !== 1){
  		nclickexp =clickexp
-	  nclickpow = clickpow*10**(clickexp-Math.floor(clickexp))*clickpower*infinityclickpower
+	  nclickpow = clickpow*10**(clickexp-Math.floor(clickexp))*clickpower*infinityclickpower*(Math.log10(Math.max(ip,1))+ipexp+1)**challenge[0]
   	nclickexp =Math.floor(nclickexp)
   	if(nclickpow >= 10){
   		nclickexp += Math.floor(Math.log10(nclickpow))
   		nclickpow /= 10 ** Math.floor(Math.log10(nclickpow))
   	}
+ }
+ else{
+   nclickexp =clickexp*0.7
+	  nclickpow = (clickpow*10**(clickexp-Math.floor(clickexp))*clickpower*infinityclickpower)**0.7
+  	nclickexp =Math.floor(nclickexp)
+  	if(nclickpow >= 10){
+  		nclickexp += Math.floor(Math.log10(nclickpow))
+  		nclickpow /= 10 ** Math.floor(Math.log10(nclickpow))
+  	}
+ }
  	disp(coin.toFixed(5),"coin")
 	 disp(coinexp,"coinexp")
 	 disp(nclickpow.toFixed(5) + "e" + nclickexp,"clickpower")
-	 disp(outo.toFixed(5) + "e" + outoexp,"outo")
-	 disp(clickpower.toFixed(5),"clickmult")
+  disp((Math.log10(Math.max(ip,1))+ipexp+1)**challenge[0],"c1m")
+ disp(clickpower.toFixed(5),"clickmult")
+  if(chtime!==1){
+	   disp(outo.toFixed(5) + "e" + outoexp,"outo")
+  }
+  else{
+    disp((outo**0.3).toFixed(5) + "e" + outoexp*0.3,"outo")
+  }
 }
 function times(timesbase,timesexp,id,idexp){
 	globalThis[id] *= timesbase;
@@ -342,7 +430,8 @@ function saveGame(){
     clickpow,clickpower,
     infinityclickpower,clickexp,
     treelv,inftreelv,
-    tf,time:Date.now()
+    tf,time:Date.now(),
+    challenge,chtime
   };
 
   localStorage.setItem("incrementalSave",JSON.stringify(data));
@@ -370,8 +459,10 @@ function loadGame(){
   clickexp = data.clickexp;
   treelv = data.treelv;
   inftreelv = data.inftreelv;
+  chtime = data.chtime;
   tf = data.tf
   tf += Math.floor((Date.now()-data.time)/1500);
+  challenge = data.challenge
 
   reload();
 }
@@ -394,12 +485,15 @@ function reset(){
   nclickpow = 0
   nclickexp = 0
   clickexp = 0
+  chtime = 0
+  
   treect=[3,1,5,2,3,2,7,2,1.79]      
   treectpow=[4,10,20,40,70,110,160,220,308]
   treelv=[0,0,0,0,0,0,0,0,0]
   inftreect=[1,2,3,4,4,6,1,2,3]
   inftreectpow=[0,0,0,0,0,0,1,2,3]
   inftreelv=[0,0,0,0,0,0,0,0,0]
+  challenge=[0,0,0,0,0,0,0,0,0]
   saveGame();
   reload();
   for(let i = 0; i<9;i++){
