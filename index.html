@@ -1,0 +1,309 @@
+<!DOCTYPE html>  <html lang="ja">  
+<head>
+  <meta charset="UTF-8">     
+  <title>インクリメンタルゲーム</title>
+</head>  
+<body>  
+<button onclick="debug()" class="d-btn">outoを1e100にする(デバッグ用)</button>
+<h1>コイン(C):<span id="coin"></span>e<span id="coinexp"></span></h1>
+<h1>自動コイン増加(OC):x<span id="outo"></span></h1>
+<h1>クリック力増加(CM):x<span id="clickmult"></span></h1>
+<h1>インフィニティクリック力増加(ICM):x<span id="infclickmult"></span></h1>
+<h1>インフィニティ周回数(INF):<span id="infn">1</span>回目</h1>
+<h1>InfinityPoint(IP):<span id="ip">1</span></h1>
+<h1>IP獲得倍率(IPM):<span id="ipmult"></span></h1>
+<h1>自動とクリック倍率基礎値(COP)+<span id="infnplus"></span></h1>
+
+
+<button onclick="cointimes()" class="sinple">コインx<span id="clickpower"></span></button>
+</br>
+<button onclick="tbuy(0,0.1)" class="upgbtn">ツリー1 クリック力+0.1 コスト3e4<span id="t0">未購入</span></button>
+</br>
+<button onclick="tbuy(1,0.3)" class="upgbtn">ツリー2 クリック力+0.3 コスト1e10<span id="t1">未購入</span></button>
+</br>
+<button onclick="tbuy(2,0.5)" class="upgbtn">ツリー3 クリック力+0.5 コスト5e25<span id="t2">未購入</span></button>
+</br>
+<button onclick="tbuy(3,0.5)" class="upgbtn">ツリー4 クリック力+0.5 コスト2e40<span id="t3">未購入</span></button>
+</br>
+<button onclick="pbuy(4,0.2)" class="upgbtn">ツリー5 クリック力+x0.2 コスト3e70<span id="t4">未購入</span></button>
+</br>
+<button onclick="obuy(5,0.05)" class="upgbtn">ツリー6 自動クリック+x0.05 コスト2e110<span id="t5">未購入</span></button>
+</br>
+<button onclick="obuy(6,0.15)" class="upgbtn">ツリー7 自動クリック+x0.15 コスト7e160<span id="t6">未購入</span></button>
+</br>
+<button onclick="obuy(7,0.2)" class="upgbtn">ツリー8 自動クリック+x0.2 コスト2e220<span id="t7">未購入</span></button>
+</br>
+<button onclick="inf(8)" class="upgbtn">ツリー9 インフィニティを解放 コスト1.79e308<span id="t8">未購入</span></button>
+</br>
+<button onclick="ibuy(0,0.5)" class="infupgbtn">インフィニティツリー1 クリック+x0.5  コスト1IP <span id="i0">未購入</span></button>
+</br>
+<button onclick="ibuy(1,1)" class="infupgbtn">インフィニティツリー2 クリック+x1 コスト2IP <span id="i1">未購入</span></button>
+</br> 
+<button onclick="ibuy(2,2.5)" class="infupgbtn">インフィニティツリー3 クリック+x2.5 コスト3IP <span id="i2">未購入</span></button>
+</br>
+<button onclick="ibuy(3,3)" class="infupgbtn">インフィニティツリー4 クリック+x3 コスト4IP <span id="i3">未購入</span></button>
+</br> 
+<button onclick="ipbuy(4,3,0)" class="infupgbtn">インフィニティツリー5 IP獲得+x3 コスト4IP <span id="i4">未購入</span></button>
+
+<style>
+body{
+	touch-action: manipulation;
+}
+h1{
+	font-size:4vw
+}
+button{
+	font-size:4vw;
+}
+.sinple{
+	padding: 2vw 4vw;
+	margin: 3vw 0vw 0vw 0vw;  
+ border-radius: 30px;  
+ color:#000;
+ background-color: #7CF4A5;
+ border: 0.2vw solid #fff;
+}
+.upgbtn{
+ padding: 2vw 4vw;
+	margin: 0vw 0vw 0vw 0vw;  
+ border-radius: 30px;  
+ color:#000;
+ background-color: #fee;
+ border: 0.2vw solid #fff;
+ }
+.infupgbtn{
+ padding: 2vw 4vw;
+	margin: 0vw 0vw 0vw 0vw;  
+ border-radius: 30px;  
+ color:#000;
+ background-color: #fcf;
+ border: 0.2vw solid #fff;
+ }
+ .d-btn{
+ 	background-color:#fff;
+ 	color:#000;
+ 	padding: 1vw 2vw;
+ 	font-size:2vw;
+ 	border: 0vw solid #fff;
+ }
+</style>
+<script>
+var infn = 0
+var infnexp = 0
+var ipmult = 1
+var ipmultexp = 0
+var ip = 0
+var ipexp = 0
+var outo = 1.2
+var outoexp = 0
+var coin = 1
+var coinexp = 0
+var clickpow = 1.4
+var clickpower = 1
+var infinityclickpower =  1
+var nclickpow = 0
+var nclickexp = 0
+var clickexp = 0
+let treect=[3,1,5,2,3,2,7,2,1.79]
+let treectpow=[4,10,20,40,70,110,160,220,308]
+let treelv=[0,0,0,0,0,0,0,0,0]
+let inftreect=[1,2,3,4,4,6,1,2,3]
+let inftreectpow=[0,0,0,0,0,0,1,2,3]
+let inftreelv=[0,0,0,0,0,0,0,0,0]
+ setInterval(() => {
+ 	if(coinexp+Math.log10(coin) >= 308.25){
+  		coin = 1.79/outo
+  		coinexp = 308-outoexp
+  		if(treelv[8]===1){
+  			infn+=1/10**(infnexp)
+     plus(ipmult,ipmultexp,"ip","ipexp")
+  			coin=1
+  			coinexp = 0
+  			outo = 1.2+((infnexp+Math.log10(infn+1)**1.2)/100)
+     outoexp = 0
+     clickpow = 1.4
+     clickpower = 1+((infnexp+Math.log10(infn+1)**1.2)/100)
+     nclickpow = 0
+     nclickexp = 0
+     clickexp = 0
+     if(infn<=10){
+     	alert("インフィニティ！")
+     }
+     treelv=[0,0,0,0,0,0,0,0,1]
+     for(let i = 0; i<8;i++){
+     	    disp("未購入","t"+i)
+     }
+  		}
+  	}
+  	times(outo,outoexp,"coin","coinexp")
+   disp(infn.toFixed(5)+"e"+infnexp,"infn")
+   disp(ip.toFixed(5)+"e"+ipexp,"ip")
+   disp(((infnexp+Math.log10(infn+1)**1.2)/100).toFixed(5) ,"infnplus")
+    disp(infinityclickpower ,"infclickmult")
+    disp(ipmult.toFixed(5)+"e"+ipmultexp,"ipmult")
+ 
+ }, 1000/8)
+ function debug(){
+ 	outoexp = 100
+ }
+function tbuy(n,t){
+  if (coinexp > treectpow[n] || (coinexp === treectpow[n] && coin >= treect[n])){
+    if(treelv[n] === 0){
+     div(treect[n],treectpow[n],"coin","coinexp")
+     treelv[n]+=1
+     clickpow += t/10**clickexp;
+      disp("購入済み","t"+n)
+      reload();
+    }
+  } 
+}
+function ibuy(n,t){
+  if (ipexp > inftreectpow[n] || (ipexp === inftreectpow[n] && ip >= inftreect[n])){
+    if(inftreelv[n] === 0){
+     minus(inftreect[n],inftreectpow[n],"ip","ipexp")
+     inftreelv[n]+=1
+     infinityclickpower += t;
+      disp("購入済み","i"+n)
+      reload();
+    }
+  } 
+}
+function ipbuy(n,t,texp){
+  if (ipexp > inftreectpow[n] || (ipexp === inftreectpow[n] && ip >= inftreect[n])){
+    if(inftreelv[n] === 0){
+     minus(inftreect[n],inftreectpow[n],"ip","ipexp")
+     inftreelv[n]+=1
+     ipmult += 1/10**(ipmultexp-texp-Math.log10(t));
+      disp("購入済み","i"+n)
+      reload();
+    }
+  } 
+}
+function inf(n){
+  if (coinexp > treectpow[n] || (coinexp === treectpow[n] && coin >= treect[n])){
+    if(treelv[n] === 0){
+     div(treect[n],treectpow[n],"coin","coinexp")
+     treelv[n]++ 
+     disp("購入済み","t"+n)
+      reload();
+    }
+  } 
+}
+function pbuy(n,t){
+  if (coinexp > treectpow[n] || (coinexp === treectpow[n] && coin >= treect[n])){
+    if(treelv[n] === 0){
+     div(treect[n],treectpow[n],"coin","coinexp")
+     treelv[n]++
+     clickpower += t
+     disp("購入済み","t"+n)
+      reload();
+    }
+  } 
+}
+function obuy(n,t){
+  if (coinexp > treectpow[n] ||
+  (coinexp === treectpow[n] && coin >= treect[n])){
+    if(treelv[n] === 0){
+      div(treect[n],treectpow[n],"coin","coinexp")
+      treelv[n]++
+      outo += t/10**outoexp
+      disp("購入済み","t"+n)
+      reload()
+    }
+  }
+}
+function cointimes(){
+	times(nclickpow,nclickexp,"coin","coinexp")
+}
+function disp(n, Id) {
+  document.getElementById(Id).textContent = n;
+}
+function plus(plusdiv,plusexp,id,idexp){
+	globalThis[id] += 1 / 10 ** (globalThis[idexp]-(plusexp + Math.log10(plusdiv)));
+	   
+	reload()
+}
+function minus(minusdiv,minusexp,id,idexp){
+	 if((Math.log10(globalThis[id])+globalThis[idexp]+1)>=(minusexp+Math.log10(10 / minusdiv))){
+	   globalThis[id] += -1 / 10 ** (globalThis[idexp]-(minusexp + Math.log10(minusdiv)));
+	   reload()
+  }
+}
+function reload(){
+	 while(clickpow>= 10){
+  	clickexp += 1;
+ 	 clickpow /= 10;
+  }
+   while(clickpow < 1){
+  	 clickexp -= 1;
+  	 clickpow *= 10;
+   }
+   while(outo>= 10){
+    	outoexp += 1;
+  	  outo /= 10;
+  }
+   while(outo < 1){
+  	 outoexp -= 1;
+  	 outo *= 10;
+   }
+	 while(coin>= 10){
+  	coinexp += 1;
+ 	 coin /= 10;
+  }
+ if(coin > 0){
+   while(coin < 1){
+  	 coinexp -= 1;
+  	 coin *= 10;
+   }
+  }
+  loop("ip","ipexp")
+  loop("infn","infnexp")
+  loop("ipmult","ipmultexp")
+  if(coin === 0){
+  	coinexp = 0;
+  }
+ while(coinexp-Math.floor(coinexp) != 0){
+  coin *= 10 ** (coinexp-Math.floor(coinexp));
+ 	coinexp = Math.floor(coinexp);
+ 	}
+ 		nclickexp =clickexp
+	  nclickpow = clickpow*10**(clickexp-Math.floor(clickexp))*clickpower*infinityclickpower
+  	nclickexp =Math.floor(nclickexp)
+  	if(nclickpow >= 10){
+  		nclickexp += Math.floor(Math.log10(nclickpow))
+  		nclickpow /= 10 ** Math.floor(Math.log10(nclickpow))
+  	}
+ 	disp(coin.toFixed(5),"coin")
+	 disp(coinexp,"coinexp")
+	 disp(nclickpow.toFixed(5) + "e" + nclickexp,"clickpower")
+	 disp(outo.toFixed(5) + "e" + outoexp,"outo")
+	 disp(clickpower.toFixed(5),"clickmult")
+}
+function times(timesbase,timesexp,id,idexp){
+	globalThis[id] *= timesbase;
+	globalThis[idexp] += timesexp;
+	reload();
+	}
+	function loop(id, idexp) {
+    while (globalThis[id] >= 10) {
+        globalThis[id] /= 10;
+        globalThis[idexp]++;
+    }
+
+    while (globalThis[id] > 0 && globalThis[id] < 1) {
+        globalThis[id] *= 10;
+        globalThis[idexp]--;
+    }
+      if(globalThis[id]  === 0){
+       	globalThis[idexp] = 0;
+     }
+}
+function div(divbase,divexp,id,idexp){
+	globalThis[id] /= divbase;
+	globalThis[idexp] -= divexp;
+	reload();
+}
+reload();
+</script>
+   </body>  
+ </html>
