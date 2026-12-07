@@ -48,7 +48,10 @@
 
 <h1>Time Dust(TD):<span id="tf"></h1>
 <button onclick="reset()" class="d-btn">初期化ボタン</button>
-
+<button class="sinple" onclick="changespeed(1)">x1</button>
+<button class="sinple" onclick="changespeed(2)">x2</button>
+<button class="sinple" onclick="changespeed(3)">x3</button>
+<button class="sinple" onclick="changespeed2()">〜x100</button>
 <style>
 body{
 	touch-action: manipulation;
@@ -92,6 +95,7 @@ button{
  }
 </style>
 <script>
+var speed = 1;
 var tf = 1200
 var infn = 0
 var infnexp = 0
@@ -115,11 +119,26 @@ let treelv=[0,0,0,0,0,0,0,0,0]
 let inftreect=[1,2,3,4,4,6,1,2,3]
 let inftreectpow=[0,0,0,0,0,0,1,2,3]
 let inftreelv=[0,0,0,0,0,0,0,0,0]
+function changespeed(n){
+  speed = n
+}
+function changespeed2(){
+ speed = Math.floor(Math.min(Math.max(prompt("速度倍率を入力してください(小数は切り捨てされます)"),1),100))
+}
 setInterval(()=>{
  saveGame();
- tf += 1
- },2000);
+ if(speed === 1){
+  tf += 1
+ }
+},2000);
  setInterval(() => {
+  if(tf>=(speed-1)/8){
+   tf -= (speed-1)/8
+  }
+  else{
+    speed = 1
+    tf = 0
+  }
  	if(coinexp+Math.log10(coin) >= 308.25){
   		coin = 1.79/outo
   		coinexp = 308-outoexp
@@ -144,7 +163,7 @@ setInterval(()=>{
      }
   		}
   	}
-  	times(outo,outoexp,"coin","coinexp")
+  	times(outo**speed,outoexp*speed,"coin","coinexp")
    disp(infn.toFixed(5)+"e"+infnexp,"infn")
    disp(ip.toFixed(5)+"e"+ipexp,"ip")
    disp(((infnexp+Math.log10(infn+1)**1.2)/100).toFixed(5) ,"infnplus")
@@ -354,6 +373,7 @@ function loadGame(){
   reload();
 }
 function reset(){
+  speed = 1
   tf = 1200
   infn = 0
   infnexp = 0
