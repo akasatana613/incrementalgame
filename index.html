@@ -150,10 +150,10 @@ function chstart(n){
    chtime = n
     coin=1
   			coinexp = 0
-  			outo = 1.2+((infnexp+Math.log10(infn+1)**1.2)/100)
+  			outo = 0.2+(((infnexp+Math.log10(infn+1))/10)+1)**1.1
      outoexp = 0
      clickpow = 1.4
-     clickpower = 1+((infnexp+Math.log10(infn+1)**1.2)/100)
+     clickpower = (((infnexp+Math.log10(infn+1))/10)+1)*1.1
      nclickpow = 0
      nclickexp = 0
      clickexp = 0
@@ -191,10 +191,10 @@ setInterval(()=>{
      plus(ipmult,ipmultexp,"ip","ipexp")
   			coin=1
   			coinexp = 0
-  			outo = 1.2+((infnexp+Math.log10(infn+1)**1.2)/100)
+  			outo = 0.2+(((infnexp+Math.log10(infn+1))/10)+1)*1.1
      outoexp = 0
      clickpow = 1.4
-     clickpower = 1+((infnexp+Math.log10(infn+1)**1.2)/100)
+     clickpower = (((infnexp+Math.log10(infn+1))/10)+1)*1.1
      nclickpow = 0
      nclickexp = 0
      clickexp = 0
@@ -221,7 +221,7 @@ setInterval(()=>{
   }
    disp(infn.toFixed(5)+"e"+infnexp,"infn")
    disp(ip.toFixed(5)+"e"+ipexp,"ip")
-   disp(((infnexp+Math.log10(infn+1)**1.2)/100).toFixed(5) ,"infnplus")
+   disp((((infnexp+Math.log10(infn+1))/10)+1)*1.1.toFixed(5) ,"infnplus")
     disp(infinityclickpower ,"infclickmult")
     disp(ipmult.toFixed(5)+"e"+ipmultexp,"ipmult")
  disp(Math.floor(tf/3600)+":"+Math.floor((tf/60)%60)+":"+tf%60,"tf")
