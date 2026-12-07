@@ -4,7 +4,6 @@
   <title>インクリメンタルゲーム</title>
 </head>  
 <body>  
-<button onclick="debug()" class="d-btn">outoを1e100にする(デバッグ用)</button>
 <h1>コイン(C):<span id="coin"></span>e<span id="coinexp"></span></h1>
 <h1>自動コイン増加(OC):x<span id="outo"></span></h1>
 <h1>クリック力増加(CM):x<span id="clickmult"></span></h1>
@@ -48,6 +47,7 @@
 <button class="sinple" onclick="loadGame()">ロード</button>
 
 <h1>Time Dust(TD):<span id="tf"></h1>
+<button onclick="reset()" class="d-btn">初期化ボタン</button>
 
 <style>
 body{
@@ -149,9 +149,6 @@ setInterval(saveGame,20000);
     disp(ipmult.toFixed(5)+"e"+ipmultexp,"ipmult")
  disp(Math.floor(tf/3600)+":"+Math.floor((tf/60)%60)+":"+tf%60,"tf")
  }, 1000/8)
- function debug(){
- 	outoexp = 100
- }
 function tbuy(n,t){
   if (coinexp > treectpow[n] || (coinexp === treectpow[n] && coin >= treect[n])){
     if(treelv[n] === 0){
@@ -351,6 +348,37 @@ function loadGame(){
   tf = data.tf
   tf += Math.floor((Date.now()-data.time)/1500);
 
+  reload();
+}
+function reset(){
+  tf = 1200
+  infn = 0
+  infnexp = 0
+  ipmult = 1
+  ipmultexp = 0
+  ip = 0
+  ipexp = 0
+  outo = 1.2
+  outoexp = 0
+  coin = 1
+  coinexp = 0
+  clickpow = 1.4
+  clickpower = 1
+  infinityclickpower =  1
+  nclickpow = 0
+  nclickexp = 0
+  clickexp = 0
+  treect=[3,1,5,2,3,2,7,2,1.79]      
+  treectpow=[4,10,20,40,70,110,160,220,308]
+  treelv=[0,0,0,0,0,0,0,0,0]
+  inftreect=[1,2,3,4,4,6,1,2,3]
+  inftreectpow=[0,0,0,0,0,0,1,2,3]
+  inftreelv=[0,0,0,0,0,0,0,0,0]
+  for(let i = 0; i<9;i++){
+                 disp("未購入","t"+i)
+                 disp("未購入","i"+i)
+   }
+  saveGame();
   reload();
 }
 loadGame();
