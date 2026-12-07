@@ -13,6 +13,8 @@
 <h1>InfinityPoint(IP):<span id="ip">1</span></h1>
 <h1>IP獲得倍率(IPM):<span id="ipmult"></span></h1>
 <h1>自動とクリック倍率基礎値(COP)+<span id="infnplus"></span></h1>
+<button onclick="saveGame()">セーブ</button>
+<button onclick="loadGame()">ロード</button>
 
 
 <button onclick="cointimes()" class="sinple">コインx<span id="clickpower"></span></button>
@@ -110,6 +112,7 @@ let treelv=[0,0,0,0,0,0,0,0,0]
 let inftreect=[1,2,3,4,4,6,1,2,3]
 let inftreectpow=[0,0,0,0,0,0,1,2,3]
 let inftreelv=[0,0,0,0,0,0,0,0,0]
+setInterval(saveGame,20000);
  setInterval(() => {
  	if(coinexp+Math.log10(coin) >= 308.25){
   		coin = 1.79/outo
@@ -303,6 +306,48 @@ function div(divbase,divexp,id,idexp){
 	globalThis[idexp] -= divexp;
 	reload();
 }
+
+function saveGame(){
+  let data = {
+    infn,infnexp,
+    ipmult,ipmultexp,
+    ip,ipexp,
+    outo,outoexp,
+    coin,coinexp,
+    clickpow,clickpower,
+    infinityclickpower,clickexp,
+    treelv,inftreelv
+  };
+
+  localStorage.setItem("incrementalSave",JSON.stringify(data));
+}
+
+function loadGame(){
+  let data = localStorage.getItem("incrementalSave");
+  if(data === null) return;
+
+  data = JSON.parse(data);
+
+  infn = data.infn;
+  infnexp = data.infnexp;
+  ipmult = data.ipmult;
+  ipmultexp = data.ipmultexp;
+  ip = data.ip;
+  ipexp = data.ipexp;
+  outo = data.outo;
+  outoexp = data.outoexp;
+  coin = data.coin;
+  coinexp = data.coinexp;
+  clickpow = data.clickpow;
+  clickpower = data.clickpower;
+  infinityclickpower = data.infinityclickpower;
+  clickexp = data.clickexp;
+  treelv = data.treelv;
+  inftreelv = data.inftreelv;
+
+  reload();
+}
+loadgame();
 reload();
 </script>
    </body>  
