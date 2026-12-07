@@ -438,7 +438,8 @@ function saveGame(){
     infinityclickpower,clickexp,
     treelv,inftreelv,
     tf,time:Date.now(),
-    challenge,chtime
+    challenge,chtime,
+    usedcode
   };
 
   localStorage.setItem("incrementalSave",JSON.stringify(data));
@@ -467,6 +468,7 @@ function loadGame(){
   treelv = data.treelv;
   inftreelv = data.inftreelv;
   chtime = data.chtime;
+  usedcode = data.usedcode;
   tf = data.tf
   tf += Math.floor((Date.now()-data.time)/1500);
   challenge = data.challenge
@@ -493,6 +495,7 @@ function reset(){
   nclickexp = 0
   clickexp = 0
   chtime = 0
+  usedcode = [0,0]
   
   treect=[3,1,5,2,3,2,7,2,1.79]      
   treectpow=[4,10,20,40,70,110,160,220,308]
@@ -508,6 +511,32 @@ function reset(){
                  disp("未購入","i"+i)
    }
   saveGame();
+  reload();
+}
+let usedcode=[0,0]
+function redeemCode() {
+  let code = document.getElementById("giftCodeInput").value;
+  if (code === "incrementalstart") {
+   if(usedcode[0]===0){
+         usedcode[0]=1
+         tf += 7200;
+         alert("コードが適用されました。 タイムダストを2時間獲得");
+    }
+    else{
+       alert("使用済みです。")
+    }
+  } else if (code === "invisiblecode") {
+      if(usedcode[1]===0){
+        usedcode[1]=1
+        tf += 1800;
+        alert("なぜそのコードを知っているんだい？タイムダストを30分獲得");
+      } 
+      else{
+        alert("なぜ隠しコードを2回使おうとしたのか？")
+      }
+  } else {
+    alert("無効なコードです。");
+  } document.getElementById("giftCodeInput").value = "";
   reload();
 }
 loadGame();
