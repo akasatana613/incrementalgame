@@ -204,7 +204,7 @@ setInterval(()=>{
        tf += 7200
        chtime = 0
      }
-     if(infn<=10){
+     if(infnexp<=0){
      	alert("インフィニティ！")
      }
      treelv=[0,0,0,0,0,0,0,0,1]
@@ -514,7 +514,7 @@ function reset(){
   reload();
 }
 let usedcode=[0,0]
-function codeuse() {
+ function codeuse() {
   let code = prompt("コードを利用する");
   if (code === "incrementalstart") {
    if(usedcode[0]===0){
@@ -534,11 +534,12 @@ function codeuse() {
       else{
         alert("なぜ隠しコードを2回使おうとした？")
       }
-  } else {
+  } else if (code !== null) { 
     alert("無効なコードです。");
-  } document.getElementById("giftCodeInput").value = "";
+  } 
   reload();
 }
+
 loadGame();
 reload();
 </script>
