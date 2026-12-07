@@ -52,7 +52,7 @@
 <button onclick="ibuy(8,35)" class="infupgbtn">インフィニティツリー9クリック+x35 コスト3000IP <span id="i8">未購入</span></button>
 </br>
 <h1>Challenge1</h1>
-<h1>クリックが^0.7される。</h1>
+<h1>クリックが^0.5される。</h1>
 <h1>さらに、自動獲得は^0.3される。</h1>
 <h1>目標 Infinityする</h1>
 <h1>報酬 クリック倍率がIPによって加算される</h1>
@@ -382,7 +382,7 @@ function reload(){
   	}
  }
  else{
-   nclickexp =clickexp*0.7
+   nclickexp =clickexp*0.5
 	  nclickpow = (clickpow*10**(clickexp-Math.floor(clickexp))*clickpower*infinityclickpower)**0.7
   	nclickexp =Math.floor(nclickexp)
   	if(nclickpow >= 10){
