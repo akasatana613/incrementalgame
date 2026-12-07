@@ -53,7 +53,8 @@
 <button class="sinple" onclick="changespeed(10)">x10</button>
 <button class="sinple" onclick="changespeed(30)">x30</button>
 <button class="sinple" onclick="changespeed(100)">x100</button>
-<button class="sinple" onclick="changespeed2()">〜x100</button>
+<button class="sinple" onclick="changespeed(300)">x300</button>
+<button class="sinple" onclick="changespeed2()">〜x300</button>
 <style>
 body{
 	touch-action: manipulation;
@@ -125,7 +126,7 @@ function changespeed(n){
   speed = n
 }
 function changespeed2(){
- speed = Math.floor(Math.min(Math.max(prompt("速度倍率を入力してください(小数は切り捨てされます)"),1),100))
+ speed = Math.floor(Math.min(Math.max(prompt("速度倍率を入力してください(小数は切り捨てされます)"),1),300))
 }
 setInterval(()=>{
  saveGame();
