@@ -57,6 +57,7 @@
 <h1>目標 Infinityする</h1>
 <h1>報酬 クリック倍率がIPによって加算される</h1>
 <h1>効果 x<span id="c1m"></span></h1>
+<h1>さらに、TDが2:00:00増える</h1>
 <button class="sinple" onclick="chstart(1)">Challenge1をスタートする</button>
 </br>
 <button class="sinple" onclick="chstart(0)">Challengeを終える</button>
@@ -197,8 +198,10 @@ setInterval(()=>{
      nclickpow = 0
      nclickexp = 0
      clickexp = 0
-     if(chtime!==0){
+     if(chtime===1){
+      if(challenge[0]===0)
        challenge[chtime-1]=1
+       tf += 7200
        chtime = 0
      }
      if(infn<=10){
