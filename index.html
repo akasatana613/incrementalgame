@@ -475,6 +475,36 @@ function loadGame(){
 
   reload();
 }
+function reloadGame(){
+  let data = localStorage.getItem("incrementalSave");
+  if(data === null) return;
+
+  data = JSON.parse(data);
+  alert("獲得TD:"+Math.floor((Date.now()-data.time)/1500)+"s")
+  infn = data.infn;
+  infnexp = data.infnexp;
+  ipmult = data.ipmult;
+  ipmultexp = data.ipmultexp;
+  ip = data.ip;
+  ipexp = data.ipexp;
+  outo = data.outo;
+  outoexp = data.outoexp;
+  coin = data.coin;
+  coinexp = data.coinexp;
+  clickpow = data.clickpow;
+  clickpower = data.clickpower;
+  infinityclickpower = data.infinityclickpower;
+  clickexp = data.clickexp;
+  treelv = data.treelv;
+  inftreelv = data.inftreelv;
+  chtime = data.chtime;
+  usedcode = data.usedcode;
+  tf = data.tf
+  tf += Math.floor((Date.now()-data.time)/1500);
+  challenge = data.challenge
+
+  reload();
+}
 function reset(){
   speed = 1
   tf = 1200
@@ -550,7 +580,7 @@ let usedcode=[0,0,0]
   reload();
 }
 
-loadGame();
+reloadGame();
 reload();
 </script>
 </br>
