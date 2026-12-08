@@ -199,10 +199,11 @@ setInterval(()=>{
      nclickexp = 0
      clickexp = 0
      if(chtime===1){
-      if(challenge[0]===0)
+      if(challenge[0]===0){
        challenge[chtime-1]=1
        tf += 7200
        chtime = 0
+      }
      }
      if(infnexp<=0){
      	alert("インフィニティ！")
