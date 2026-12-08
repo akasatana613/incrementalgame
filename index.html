@@ -94,6 +94,14 @@ button{
  background-color: #7CF4A5;
  border: 0.2vw solid #fff;
 }
+.sinple.active{
+	padding: 3vw 5vw;
+	margin: 3vw 0vw 0vw 0vw;  
+ border-radius: 30px;  
+ color:#000;
+ background-color: #7CF4A5;
+ border: 0.2vw solid #fff;
+}
 .upgbtn{
  padding: 2vw 4vw;
 	margin: 0vw 0vw 0vw 0vw;  
@@ -307,6 +315,7 @@ function obuy(n,t){
 }
 function cointimes(){
 	times(nclickpow,nclickexp,"coin","coinexp")
+ playTone(660,this)
 }
 function disp(n, Id) {
   document.getElementById(Id).textContent = n;
@@ -545,6 +554,29 @@ function reset(){
   reload();
 }
 let usedcode=[0,0,0]
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();  
+function playTone(freq, btn) { 
+   if (btn) {
+    btn.classList.add('active');
+    setTimeout(() => {
+      btn.classList.remove('active');
+    }, 200);
+  }
+  
+  const osc = audioCtx.createOscillator();  
+  const gain = audioCtx.createGain();  
+  
+  osc.type = 'triangle'   
+  osc.frequency.setValueAtTime(freq, audioCtx.currentTime);  
+  
+  gain.gain.setValueAtTime(0.5, audioCtx.currentTime);  
+  gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.3);  
+  
+  osc.connect(gain);  
+  gain.connect(audioCtx.destination);  
+  
+  osc.start();  
+  osc.stop(audioCtx.currentTime + 0.3);  
  function codeuse() {
   let code = prompt("コードを利用する");
   if (code === "incrementalstart") {
