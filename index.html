@@ -533,7 +533,7 @@ function reset(){
   clickexp = 0
   chtime = 0
   cloginbonus = 0
-  usedcode = [0,0,0]
+  usedcode = [0,0,0,0]
   
   treect=[3,1,5,2,3,2,7,2,1.79]      
   treectpow=[4,10,20,40,70,110,160,220,308]
@@ -551,7 +551,7 @@ function reset(){
   saveGame();
   reload();
 }
-let usedcode=[0,0,0]
+let usedcode=[0,0,0,0]
 function codeuse() {
   let code = prompt("コードを利用する");
   if (code === "incrementalstart") {
@@ -581,7 +581,15 @@ function codeuse() {
       else{
         alert("2回やる意味はないやろ");
       }
-
+     } else if (code === "fraudcode3000") {
+      if(usedcode[3]===0){
+        usedcode[3]=1
+        tf += 1800;
+        alert("こいつは絶対チートだ30:00のTDを獲得");
+      } 
+      else{
+        alert("あなたはチートコード行為を2回しようとした");
+      }
   } else if (code !== null) { 
     alert("無効なコードです。");
   } 
