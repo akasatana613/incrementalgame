@@ -13,7 +13,7 @@
 <h1>IP獲得倍率(IPM):<span id="ipmult"></span></h1>
 <h1>自動とクリック倍率基礎値(COP)+<span id="infnplus"></span></h1>
 
-<button onclick="cointimes()" class="sinple">コインx<span id="clickpower"></span></button>
+<button onclick="cointimes();playTone(660,this)" class="sinple">コインx<span id="clickpower"></span></button>
 </br>
 <button onclick="tbuy(0,0.1)" class="upgbtn">ツリー1 クリック力+0.1 コスト3e4<span id="t0">未購入</span></button>
 </br>
@@ -315,7 +315,7 @@ function obuy(n,t){
 }
 function cointimes(){
 	times(nclickpow,nclickexp,"coin","coinexp")
- playTone(660,this)
+ 
 }
 function disp(n, Id) {
   document.getElementById(Id).textContent = n;
