@@ -496,11 +496,11 @@ yesterday.setDate(yesterday.getDate()-1)
    tf += 300*(Math.min(cloginbonus*2,100)+10)
    cloginbonus+= 1
   }
-  else{
-    cloginbonus = 0
-    alert("10分のTDを獲得")
-    tf += 600
-  }
+   else if(data.day !== new Date().toDateString()){
+  cloginbonus = 0;
+  alert("10分のTDを獲得");
+  tf += 600;
+}
 
   reload();
   saveGame();
