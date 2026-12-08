@@ -554,30 +554,7 @@ function reset(){
   reload();
 }
 let usedcode=[0,0,0]
-const audioCtx = new (window.AudioContext || window.webkitAudioContext)();  
-function playTone(freq, btn) { 
-   if (btn) {
-    btn.classList.add('active');
-    setTimeout(() => {
-      btn.classList.remove('active');
-    }, 200);
-  }
-  
-  const osc = audioCtx.createOscillator();  
-  const gain = audioCtx.createGain();  
-  
-  osc.type = 'triangle'   
-  osc.frequency.setValueAtTime(freq, audioCtx.currentTime);  
-  
-  gain.gain.setValueAtTime(0.5, audioCtx.currentTime);  
-  gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.3);  
-  
-  osc.connect(gain);  
-  gain.connect(audioCtx.destination);  
-  
-  osc.start();  
-  osc.stop(audioCtx.currentTime + 0.3);  
- function codeuse() {
+function codeuse() {
   let code = prompt("コードを利用する");
   if (code === "incrementalstart") {
    if(usedcode[0]===0){
@@ -614,6 +591,31 @@ function playTone(freq, btn) {
 }
 
 reloadGame();
+
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();  
+function playTone(freq, btn) { 
+   if (btn) {
+    btn.classList.add('active');
+    setTimeout(() => {
+      btn.classList.remove('active');
+    }, 200);
+  }
+  
+  const osc = audioCtx.createOscillator();  
+  const gain = audioCtx.createGain();  
+  
+  osc.type = 'triangle'   
+  osc.frequency.setValueAtTime(freq, audioCtx.currentTime);  
+  
+  gain.gain.setValueAtTime(0.5, audioCtx.currentTime);  
+  gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.3);  
+  
+  osc.connect(gain);  
+  gain.connect(audioCtx.destination);  
+  
+  osc.start();  
+  osc.stop(audioCtx.currentTime + 0.3);  
+}
 </script>
 </br>
 <button onclick="codeuse()" class="d-btn">コードを利用</button>
