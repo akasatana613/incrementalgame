@@ -127,9 +127,11 @@ button{
  }
 </style>
 <script>
+var getday = 0
+var gettf = 0;
 var speed = 1;
-var tf = 1200
-var infn = 0
+var tf = 1200;
+var infn = 0;
 var infnexp = 0
 var ipmult = 1
 var ipmultexp = 0
@@ -146,6 +148,7 @@ var nclickpow = 0
 var nclickexp = 0
 var clickexp = 0 
 var chtime = 0
+var cloginbonus = 0
 let treect=[3,1,5,2,3,2,7,2,1.79]
 let treectpow=[4,10,20,40,70,110,160,220,308]
 let treelv=[0,0,0,0,0,0,0,0,0]
@@ -179,10 +182,13 @@ function changespeed2(){
 }
 setInterval(()=>{
  saveGame();
+ loadGame();
+},5000);
+setInterval(()=>{
  if(speed === 1){
-  tf += 1
+  tf += 0.75
  }
-},2000);
+},1000);
  setInterval(() => {
   if(tf>=(speed-1)/8){
    tf -= (speed-1)/8
@@ -449,7 +455,8 @@ function saveGame(){
     treelv,inftreelv,
     tf,time:Date.now(),
     challenge,chtime,
-    usedcode
+    usedcode,cloginbonus,
+    day:new Date().toDateString()
   };
 
   localStorage.setItem("incrementalSave",JSON.stringify(data));
@@ -460,7 +467,8 @@ function loadGame(){
   if(data === null) return;
 
   data = JSON.parse(data);
-
+  let yesterday = new Date()
+yesterday.setDate(yesterday.getDate()-1)
   infn = data.infn;
   infnexp = data.infnexp;
   ipmult = data.ipmult;
@@ -479,42 +487,31 @@ function loadGame(){
   inftreelv = data.inftreelv;
   chtime = data.chtime;
   usedcode = data.usedcode;
-  tf = data.tf
-  tf += Math.floor((Date.now()-data.time)/1500);
+  cloginbonus = data.cloginbonus
+  gettf = Math.floor((Date.now()-data.time)/1500);
+  tf = data.tf+gettf
   challenge = data.challenge
+  if(data.day === yesterday.toDateString()){
+    alert(cloginbonus+"日連続(+"+Math.min(cloginbonus*20,1000)+"%)ログインボーナスを獲得！(最大50日)"+(Math.min(cloginbonus*2,100)+10)*5+"分のTDゲット")
+   tf += 300*(Math.min(cloginbonus*2,100)+10)
+   cloginbonus+= 1
+  }
+  else{
+    cloginbonus = 0
+    alert("10分のTDを獲得")
+    tf += 600
+  }
 
   reload();
+  saveGame();
 }
 function reloadGame(){
-  let data = localStorage.getItem("incrementalSave");
-  if(data === null) return;
-
-  data = JSON.parse(data);
-  alert("獲得TD:"+Math.floor((Date.now()-data.time)/1500)+"s")
-  infn = data.infn;
-  infnexp = data.infnexp;
-  ipmult = data.ipmult;
-  ipmultexp = data.ipmultexp;
-  ip = data.ip;
-  ipexp = data.ipexp;
-  outo = data.outo;
-  outoexp = data.outoexp;
-  coin = data.coin;
-  coinexp = data.coinexp;
-  clickpow = data.clickpow;
-  clickpower = data.clickpower;
-  infinityclickpower = data.infinityclickpower;
-  clickexp = data.clickexp;
-  treelv = data.treelv;
-  inftreelv = data.inftreelv;
-  chtime = data.chtime;
-  usedcode = data.usedcode;
-  tf = data.tf
-  tf += Math.floor((Date.now()-data.time)/1500);
-  challenge = data.challenge
+  loadGame();
+  alert("獲得TD:"+gettf+"Sec")
 
   reload();
 }
+const now = new Date();
 function reset(){
   speed = 1
   tf = 1200
@@ -535,6 +532,7 @@ function reset(){
   nclickexp = 0
   clickexp = 0
   chtime = 0
+  cloginbonus = 0
   usedcode = [0,0,0]
   
   treect=[3,1,5,2,3,2,7,2,1.79]      
