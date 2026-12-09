@@ -51,6 +51,7 @@
 </br>
 <button onclick="ibuy(8,35)" class="infupgbtn">インフィニティツリー9クリック+x35 コスト3000IP <span id="i8">未購入</span></button>
 </br>
+<div class="box">
 <h1>Challenge1</h1>
 <h1>クリックが^0.5される。</h1>
 <h1>さらに、自動獲得は^0.3される。</h1>
@@ -59,6 +60,7 @@
 <h1>効果 x<span id="c1m"></span></h1>
 <h1>さらに、TDが2:00:00増える</h1>
 <button class="sinple" onclick="chstart(1)">Challenge1をスタートする</button>
+</div>
 </br>
 <button class="sinple" onclick="chstart(0)">Challengeを終える</button>
 </br>
@@ -77,6 +79,12 @@
 <button class="sinple" onclick="changespeed(300)">x300</button>
 <button class="sinple" onclick="changespeed2()">〜x300</button>
 <style>
+.box{
+	 background-color:#45b2c2;
+	 width: 100vw;
+  height: 80vw;
+  border-radius: 0px;
+}
 body{
 	touch-action: manipulation;
 }
