@@ -61,6 +61,16 @@
 <h1>さらに、TDが2:00:00増える</h1>
 <button class="sinple" onclick="chstart(1)">Challenge1をスタートする</button>
 </div>
+<div class="box">
+<h1>Challenge2</h1>
+<h1>クリックが^0.3される。</h1>
+<h1>さらに、自動獲得は生産しない</h1>
+<h1>ただし、自動獲得^0.5分クリック力に増加する(倍率)</h1>
+<h1>目標 Infinityする</h1>
+<h1>報酬 C1の報酬が強化されるし、自動獲得が10倍される</h1>
+<h1>さらに、TDが3:00:00増える</h1>
+<button class="sinple" onclick="chstart(2)">Challenge2をスタートする</button>
+</div>
 </br>
 <button class="sinple" onclick="chstart(0)">Challengeを終える</button>
 </br>
@@ -237,10 +247,10 @@ setInterval(()=>{
   		}
   	}
  if(chtime!==1){
-     times(outo**speed,outoexp*speed,"coin","coinexp")
+  if(chtime!==2){  
+       times(outo**speed,outoexp*speed,"coin","coinexp")
   }
-  else{
-    times(outo**speed**0.3,outoexp*speed*0.3,"coin","coinexp")
+ } else{ times(outo**speed**0.3,outoexp*speed*0.3,"coin","coinexp")
   }
    disp(infn.toFixed(5)+"e"+infnexp,"infn")
    disp(ip.toFixed(5)+"e"+ipexp,"ip")
@@ -327,8 +337,7 @@ function obuy(n,t){
     }
   }
 }
-function cointimes(){
-	times(nclickpow,nclickexp,"coin","coinexp")
+function cointimes(){	times(nclickpow,nclickexp,"coin","coinexp")
  
 }
 function disp(n, Id) {
@@ -397,6 +406,7 @@ function reload(){
  	coinexp = Math.floor(coinexp);
  	}
  if(chtime !== 1){
+  if(chtime !== 2){
  		nclickexp =clickexp
 	  nclickpow = clickpow*10**(clickexp-Math.floor(clickexp))*clickpower*infinityclickpower*(Math.log10(Math.max(ip,1))+ipexp+1)**challenge[0]
   	nclickexp =Math.floor(nclickexp)
@@ -404,6 +414,15 @@ function reload(){
   		nclickexp += Math.floor(Math.log10(nclickpow))
   		nclickpow /= 10 ** Math.floor(Math.log10(nclickpow))
   	}
+  }else{
+     nclickexp =clickexp*0.3*outoexp*0.5
+	  nclickpow = (clickpow*10**(clickexp-Math.floor(clickexp))*clickpower*infinityclickpower)**0.3*outo
+  	nclickexp =Math.floor(nclickexp)
+  	if(nclickpow >= 10){
+  		nclickexp += Math.floor(Math.log10(nclickpow))
+  		nclickpow /= 10 ** Math.floor(Math.log10(nclickpow))
+  	}
+   }
  }
  else{
    nclickexp =clickexp*0.5
