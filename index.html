@@ -422,7 +422,7 @@ function reload(){
   		nclickpow /= 10 ** Math.floor(Math.log10(nclickpow))
   	}
   }else{
-     nclickexp =clickexp*0.3*outoexp*0.5
+     nclickexp =clickexp*0.3+outoexp*0.5
 	  nclickpow = (clickpow*10**(clickexp-Math.floor(clickexp))*clickpower*infinityclickpower*(Math.log10(Math.max(ip,1))+ipexp+1)**challenge[0])**0.3*outo
   	nclickexp =Math.floor(nclickexp)
   	if(nclickpow >= 10){
