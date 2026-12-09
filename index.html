@@ -235,7 +235,7 @@ setInterval(()=>{
        tf += 7200
       }
      }
-     if(chtime===1){
+     if(chtime===2){
       if(challenge[1]===0){
        tf += 10800
       }
@@ -255,7 +255,7 @@ setInterval(()=>{
   	}
  if(chtime!==1){
   if(chtime!==2){  
-       times(outo**speed,outoexp*speed,"coin","coinexp")
+       times(outo**speed,(outoexp+challenge[1])*speed,"coin","coinexp")
   }
  } else{ times(outo**speed**0.3,outoexp*speed*0.3,"coin","coinexp")
   }
@@ -446,7 +446,7 @@ function reload(){
   disp((Math.log10(Math.max(ip,1))+ipexp+1)**((challenge[0]+challenge[1])**2),"c1m")
  disp(clickpower.toFixed(5),"clickmult")
   if(chtime!==1){
-	   disp(outo.toFixed(5) + "e" + outoexp,"outo")
+	   disp(outo.toFixed(5) + "e" + outoexp+challenge[1],"outo")
   }
   else{
     disp((outo**0.3).toFixed(5) + "e" + outoexp*0.3,"outo")
