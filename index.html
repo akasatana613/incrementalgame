@@ -232,9 +232,16 @@ setInterval(()=>{
      clickexp = 0
      if(chtime===1){
       if(challenge[0]===0){
-       challenge[chtime-1]=1
        tf += 7200
       }
+     }
+     if(chtime===1){
+      if(challenge[1]===0){
+       tf += 10800
+      }
+     }
+     if(chtime!==0){
+       challenge[chtime-1]=1
      }
      chtime=0
      if(infnexp<=0){
@@ -408,7 +415,7 @@ function reload(){
  if(chtime !== 1){
   if(chtime !== 2){
  		nclickexp =clickexp
-	  nclickpow = clickpow*10**(clickexp-Math.floor(clickexp))*clickpower*infinityclickpower*(Math.log10(Math.max(ip,1))+ipexp+1)**challenge[0]
+	  nclickpow = clickpow*10**(clickexp-Math.floor(clickexp))*clickpower*infinityclickpower*(Math.log10(Math.max(ip,1))+ipexp+1)**(challenge[0]+challenge[1])**2
   	nclickexp =Math.floor(nclickexp)
   	if(nclickpow >= 10){
   		nclickexp += Math.floor(Math.log10(nclickpow))
@@ -416,7 +423,7 @@ function reload(){
   	}
   }else{
      nclickexp =clickexp*0.3*outoexp*0.5
-	  nclickpow = (clickpow*10**(clickexp-Math.floor(clickexp))*clickpower*infinityclickpower)**0.3*outo
+	  nclickpow = (clickpow*10**(clickexp-Math.floor(clickexp))*clickpower*infinityclickpower*(Math.log10(Math.max(ip,1))+ipexp+1)**challenge[0])**0.3*outo
   	nclickexp =Math.floor(nclickexp)
   	if(nclickpow >= 10){
   		nclickexp += Math.floor(Math.log10(nclickpow))
@@ -436,7 +443,7 @@ function reload(){
  	disp(coin.toFixed(5),"coin")
 	 disp(coinexp,"coinexp")
 	 disp(nclickpow.toFixed(5) + "e" + nclickexp,"clickpower")
-  disp((Math.log10(Math.max(ip,1))+ipexp+1)**challenge[0],"c1m")
+  disp((Math.log10(Math.max(ip,1))+ipexp+1)**((challenge[0]+challenge[1])**2),"c1m")
  disp(clickpower.toFixed(5),"clickmult")
   if(chtime!==1){
 	   disp(outo.toFixed(5) + "e" + outoexp,"outo")
