@@ -265,12 +265,14 @@ setInterval(()=>{
  	}
    else{
      if(coinexp>=500000){
-       challenge[2]=1
-       chtime=0
        if(challenge[2]===0){
         tf += 14400
        }
-     }
+       challenge[2]=1
+       chtime=0
+       
+     } 
+   }
  if(chtime!==1){
   if(chtime!==2){  
        times(outo**speed,(outoexp+challenge[1]+2*challenge[2])*speed,"coin","coinexp")
@@ -441,7 +443,7 @@ function reload(){
   	}
   }else{
      nclickexp =clickexp*0.3+outoexp*0.5
-	  nclickpow = (clickpow*10**(clickexp-Math.floor(clickexp))*clickpower*infinityclickpower*(Math.log10(Math.max(ip,1))+ipexp+1)**challenge[0])**0.3*outo
+	  nclickpow = (clickpow*10**(clickexp-Math.floor(clickexp))*clickpower*infinityclickpower*(Math.log10(Math.max(ip,1))+ipexp+1)**challenge[0])**0.3*outo**0.5
   	nclickexp =Math.floor(nclickexp)
   	if(nclickpow >= 10){
   		nclickexp += Math.floor(Math.log10(nclickpow))
