@@ -446,7 +446,7 @@ function reload(){
   disp((Math.log10(Math.max(ip,1))+ipexp+1)**((challenge[0]+challenge[1])**2),"c1m")
  disp(clickpower.toFixed(5),"clickmult")
   if(chtime!==1){
-	   disp(outo.toFixed(5) + "e" + outoexp+challenge[1],"outo")
+	   disp(outo.toFixed(5) + "e" + (outoexp+challenge[1]),"outo")
   }
   else{
     disp((outo**0.3).toFixed(5) + "e" + outoexp*0.3,"outo")
