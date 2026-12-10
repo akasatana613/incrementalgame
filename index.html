@@ -541,7 +541,7 @@ yesterday.setDate(yesterday.getDate()-1)
   chtime = data.chtime??0;
   usedcode = data.usedcode??[0,0,0,0];
   cloginbonus = data.cloginbonus??0;
-  gettf = Math.floor((Date.now()-data.time??Date.now())/1500);
+  gettf = Math.floor((Date.now()-(data.time??Date.now()))/1500);
   tf = (data.tf??0)+gettf
   challenge = data.challenge??[0,0,0,0,0,0,0,0,0];
   if(data.day === yesterday.toDateString()){
