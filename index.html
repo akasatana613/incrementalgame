@@ -522,28 +522,28 @@ function loadGame(){
   data = JSON.parse(data);
   let yesterday = new Date()
 yesterday.setDate(yesterday.getDate()-1)
-  infn = data.infn;
-  infnexp = data.infnexp;
-  ipmult = data.ipmult;
-  ipmultexp = data.ipmultexp;
-  ip = data.ip;
-  ipexp = data.ipexp;
-  outo = data.outo;
-  outoexp = data.outoexp;
-  coin = data.coin;
-  coinexp = data.coinexp;
-  clickpow = data.clickpow;
-  clickpower = data.clickpower;
-  infinityclickpower = data.infinityclickpower;
-  clickexp = data.clickexp;
-  treelv = data.treelv;
-  inftreelv = data.inftreelv;
-  chtime = data.chtime;
-  usedcode = data.usedcode;
-  cloginbonus = data.cloginbonus
-  gettf = Math.floor((Date.now()-data.time)/1500);
-  tf = data.tf+gettf
-  challenge = data.challenge
+  infn = data.infn??0;
+  infnexp = data.infnexp??0;
+  ipmult = data.ipmult??1;
+  ipmultexp = data.ipmultexp??0;
+  ip = data.ip??0;
+  ipexp = data.ipexp??0;
+  outo = data.outo??1.2;
+  outoexp = data.outoexp??0;
+  coin = data.coin??1;
+  coinexp = data.coinexp??0;
+  clickpow = data.clickpow??1.4;
+  clickpower = data.clickpower??1;
+  infinityclickpower = data.infinityclickpower??1;
+  clickexp = data.clickexp??0;
+  treelv = data.treelv??[0,0,0,0,0,0,0,0,0];
+  inftreelv = data.inftreelv??[0,0,0,0,0,0,0,0,0];
+  chtime = data.chtime??0;
+  usedcode = data.usedcode??[0,0,0,0];
+  cloginbonus = data.cloginbonus??0;
+  gettf = Math.floor((Date.now()-data.time??Date.now())/1500);
+  tf = (data.tf??0)+gettf
+  challenge = data.challenge??[0,0,0,0,0,0,0,0,0];
   if(data.day === yesterday.toDateString()){
     alert(cloginbonus+1+"日連続(+"+Math.min(cloginbonus*20,980)+"%)ログインボーナスを獲得！(最大50日)"+(Math.min(cloginbonus*2,98)+10)*5+"分のTDゲット")
    tf += 300*(Math.min(cloginbonus*2,98)+10)
@@ -560,7 +560,7 @@ yesterday.setDate(yesterday.getDate()-1)
 }
 function reloadGame(){
   loadGame();
-  alert("獲得TD:"+gettf+"Sec")
+  if(gettf>0) alert("獲得TD:"+Math.floor(gettf/3600)+":"+(gettf/60)%60+":"+gettf%60)
 
   reload();
 }
