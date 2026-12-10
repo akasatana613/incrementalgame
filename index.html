@@ -265,7 +265,7 @@ setInterval(()=>{
  	}
    else{
      if(coinexp>=500000){
-       challenge[chtime-1]=1
+       challenge[2]=1
        chtime=0
        if(challenge[2]===0){
         tf += 14400
@@ -275,7 +275,7 @@ setInterval(()=>{
   if(chtime!==2){  
        times(outo**speed,(outoexp+challenge[1]+2*challenge[2])*speed,"coin","coinexp")
   }
- } else{ times(outo**speed**0.3,outoexp*speed*0.3,"coin","coinexp")
+ } else{ times((outo**speed)**0.3,outoexp*speed*0.3,"coin","coinexp")
   }
    disp(infn.toFixed(5)+"e"+infnexp,"infn")
    disp(ip.toFixed(5)+"e"+ipexp,"ip")
