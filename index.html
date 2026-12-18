@@ -153,6 +153,7 @@ button{
  }
 </style>
 <script>
+var datadel = 2
 var getday = 0
 var gettf = 0;
 var speed = 1;
@@ -208,6 +209,7 @@ function changespeed2(){
 }
 setInterval(()=>{
  saveGame();
+ datadel = 2
 },5000);
 setInterval(()=>{
  if(speed === 1){
@@ -276,13 +278,14 @@ setInterval(()=>{
   if(chtime!==2){  
        times(outo**speed,(outoexp+challenge[1]+2*challenge[2])*speed,"coin","coinexp")
   }
- } else{ times((outo**speed)**0.3,outoexp*speed*0.3,"coin","coinexp")
+ } else{ 
+     times((outo**speed)**0.3,outoexp*speed*0.3,"coin","coinexp")
   }
    disp(infn.toFixed(5)+"e"+infnexp,"infn")
    disp(ip.toFixed(5)+"e"+ipexp,"ip")
    disp(((((infnexp+Math.log10(infn+1))/10)+1)**1.1-1).toFixed(5) ,"infnplus")
     disp(infinityclickpower ,"infclickmult")
-    disp(ipmult.toFixed(5)+"e"+ipmultexp,"ipmult")
+   disp(datadel,"datadel") disp(ipmult.toFixed(5)+"e"+ipmultexp,"ipmult")
  disp(Math.floor(tf/3600)+":"+Math.floor((tf/60)%60)+":"+tf%60,"tf")
  }, 1000/8)
 
@@ -566,6 +569,7 @@ function reloadGame(){
 }
 const now = new Date();
 function reset(){
+ if(datadel===1){
   speed = 1
   tf = 1200
   infn = 0
@@ -586,6 +590,7 @@ function reset(){
   clickexp = 0
   chtime = 0
   cloginbonus = 0
+  datadel = 2
   usedcode = [0,0,0,0]
   
   treect=[3,1,5,2,3,2,7,2,1.79]      
@@ -601,6 +606,10 @@ function reset(){
                  disp("未購入","t"+i)
                  disp("未購入","i"+i)
    }
+  }
+  else{
+    datadel--
+  }
   saveGame();
   reload();
 }
@@ -679,6 +688,6 @@ function playTone(freq, btn) {
 </br>
 <button onclick="codeuse()" class="d-btn">コードを利用</button>
 </br>
-<button onclick="reset()" class="d-btn">初期化ボタン</button>
+<button onclick="reset()" class="d-btn">初期化ボタン(のこり<span id="datadel"></span>)</button>
    </body>  
  </html>
