@@ -247,7 +247,7 @@ setInterval(()=>{
      }
      if(chtime===2){
       if(challenge[1]===0){
-       tf += 10800
+       tf += 10800;
       }
      }
      if(chtime!==0){
@@ -259,7 +259,7 @@ setInterval(()=>{
      }
      treelv=[0,0,0,0,0,0,0,0,1]
      for(let i = 0; i<8;i++){
-     	    disp("未購入","t"+i)
+     	    disp("未購入","t"+i);
      }
    }
   	}
@@ -276,18 +276,18 @@ setInterval(()=>{
    }
  if(chtime!==1){
   if(chtime!==2){  
-       times(outo**speed,(outoexp+challenge[1]+2*challenge[2])*speed,"coin","coinexp")
+       times(outo**speed,(outoexp+challenge[1]+2*challenge[2])*speed,"coin","coinexp");
   }
  } else{ 
-     times((outo**speed)**0.3,outoexp*speed*0.3,"coin","coinexp")
+     times((outo**speed)**0.3,outoexp*speed*0.3,"coin","coinexp");
   }
-   disp(infn.toFixed(5)+"e"+infnexp,"infn")
-   disp(ip.toFixed(5)+"e"+ipexp,"ip")
-   disp(((((infnexp+Math.log10(infn+1))/10)+1)**1.1-1).toFixed(5) ,"infnplus")
-    disp(infinityclickpower ,"infclickmult")
-   disp(datadel,"datadel") disp(ipmult.toFixed(5)+"e"+ipmultexp,"ipmult")
- disp(Math.floor(tf/3600)+":"+Math.floor((tf/60)%60)+":"+tf%60,"tf")
- }, 1000/8)
+   disp(infn.toFixed(5)+"e"+infnexp,"infn");
+   disp(ip.toFixed(5)+"e"+ipexp,"ip");
+   disp(((((infnexp+Math.log10(infn+1))/10)+1)**1.1-1).toFixed(5) ,"infnplus");
+    disp(infinityclickpower ,"infclickmult");
+   disp(datadel,"datadel"); disp(ipmult.toFixed(5)+"e"+ipmultexp,"ipmult");
+ disp(Math.floor(tf/3600)+":"+Math.floor((tf/60)%60)+":"+tf%60,"tf");
+ }, 1000/8);
 
 function tbuy(n,t){
   if (coinexp > treectpow[n] || (coinexp === treectpow[n] && coin >= treect[n])){
